@@ -1,0 +1,9 @@
+[
+	{"basin":"WP","name":"Western North Pacific","storm_word":"typhoon","sort":1,"storms":1167,"pressure_from":2001},
+	{"basin":"EP","name":"Eastern North Pacific","storm_word":"hurricane","sort":2,"storms":795,"pressure_from":1988},
+	{"basin":"NA","name":"North Atlantic","storm_word":"hurricane","sort":3,"storms":625,"pressure_from":1980},
+	{"basin":"SI","name":"South Indian Ocean","storm_word":"cyclone","sort":4,"storms":721,"pressure_from":2002},
+	{"basin":"SP","name":"South Pacific","storm_word":"cyclone","sort":5,"storms":435,"pressure_from":2002},
+	{"basin":"NI","name":"North Indian Ocean","storm_word":"cyclone","sort":6,"storms":233,"pressure_from":2001},
+	{"basin":"SA","name":"South Atlantic","storm_word":"cyclone","sort":7,"storms":1,"pressure_from":2004}
+]

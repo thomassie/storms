@@ -1,0 +1,3 @@
+[
+	{"dataset_id":"ibtracs","label":"Tropical cyclone tracks and strength since 1980","source":"Gahtan, J., Knapp, K. R., Schreck, C. J., Diamond, H. J., Kossin, J. P. & Kruk, M. C. 2024, International Best Track Archive for Climate Stewardship (IBTrACS) Project, Version 4r01, NOAA National Centers for Environmental Information; Knapp, K. R. et al. 2010, Bull. Amer. Meteor. Soc. 91, doi:10.1175/2009BAMS2755.1","source_url":"https://doi.org/10.25921/82ty-9e16","licence":"Full and open access (World Data Center policy); no licence named; citation requested","last_fix":"2026-11-23","first_season":1980,"last_full_season":2025,"tracks_in_file":4965,"tracks_left_out":885}
+]
