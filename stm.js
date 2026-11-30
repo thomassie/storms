@@ -124,9 +124,9 @@
             <span class="stm-hero__label">Share of hurricane-strength readings at Category 3 or above, ${Y0}–${Y1}</span>
             <span class="stm-hero__figure">${fmt(majorAll * 100)}<small>%</small></span>
             <p class="stm-hero__text">Storm strength is recorded every six hours; this is the share of those readings, among all at hurricane strength, that were at Category 3 to 5.
-              ${majorTr.clear ? `It has ${majorTr.perDecade > 0 ? 'risen' : 'fallen'}: by ${points(Math.abs(majorTr.perDecade))} per decade in our count, on a smoothed curve from about ${pct(majorTr.first)} around ${Y0} to ${pct(majorTr.last)} now.
+              ${majorTr.clear ? `It has ${majorTr.perDecade > 0 ? 'risen' : 'fallen'}: by ${points(Math.abs(majorTr.perDecade))} per decade in my count, on a smoothed curve from about ${pct(majorTr.first)} around ${Y0} to ${pct(majorTr.last)} now.
                 ${majorEarly ? 'Most of that change falls in the earlier years, when storms far from land were observed less well, so part of it may come from the record.' : 'Part of it may come from better observation.'}`
-                : `In our count it shows no trend that stands out from the variation between seasons.`}
+                : `In my count it shows no trend that stands out from the variation between seasons.`}
               ${leadFinding ? `The IPCC's assessment of the share: “${esc(leadFinding.headline.toLowerCase())}” (<a href="#stm-changed">what has changed</a>).` : ''}</p>
           </div>
         </div>
@@ -630,7 +630,7 @@
         ${few ? `<p><strong>${total === 1 ? 'One storm' : `${fmt(total)} storms`}</strong> in this record, in ${rows.filter((r) => r.n).map((r) => r.y).join(', ')}. Too few for averages.</p>` : `
         <p><strong>${fmt(per(rows, (r) => r.n), 1)} storms a year</strong> on average. The most were counted in ${top.y} (${fmt(top.n)}). The trend: ${trendShort(trN, storms1)}.</p>
         <p>Of these, <strong>${fmt(per(rows, (r) => r.c45), 1)} a year reached Category 4 or 5</strong>. The trend: ${trendShort(tr45, storms1)}.</p>
-        <p>These are our counts from the track record${b === 'ALL' ? '; in the early years the strength of storms far from land was estimated less well, which alone can add to a rise among the strongest' : '; in a single ocean, a trend also reflects swings that last decades and how well that ocean was watched'}. What can be said about change, and how the trends are worked out: see <a href="#stm-changed">What has changed</a>.</p>`}`;
+        <p>These are my counts from the track record${b === 'ALL' ? '; in the early years the strength of storms far from land was estimated less well, which alone can add to a rise among the strongest' : '; in a single ocean, a trend also reflects swings that last decades and how well that ocean was watched'}. What can be said about change, and how the trends are worked out: see <a href="#stm-changed">What has changed</a>.</p>`}`;
       root.querySelector('#stm-years-note').innerHTML = `A storm counts in the basin where it first reached storm strength. Early years may miss or underrate storms far from land:
         strength is mostly estimated from satellite images, and these have improved. Source: ${src}.`;
       root.querySelector('#stm-years-table table').innerHTML = `<caption class="stm-skip">Storms per season in ${esc(name)}</caption>
@@ -793,7 +793,7 @@
     root.querySelector('#stm-peaks-text').innerHTML = `
       <p>Each grey point is one storm at its strongest. The black line joins the strongest storm of each season, the red line is its smoothed course.</p>
       ${topWords.html}
-      <p>One storm a year says little about all the others, and in early years storms far from land may be underrated${topTr.clear && topWords.up ? ', which alone would produce a rise' : ''}. This is our own look at the record, not an assessment; what can be said about storms as a whole is in the statements above.</p>`;
+      <p>One storm a year says little about all the others, and in early years storms far from land may be underrated${topTr.clear && topWords.up ? ', which alone would produce a rise' : ''}. This is my own look at the record, not an assessment; what can be said about storms as a whole is in the statements above.</p>`;
     root.querySelector('#stm-peaks-note').innerHTML = `Peak 1-minute sustained wind of ${fmt(full.length)} storms. No such chart is shown for pressure: outside the ${presBasins.map((b) => esc(B.get(b).name)).join(' and the ')} it is missing from this record in the earlier years. Source: ${src}.`;
 
     // ---------- what has changed ----------
@@ -821,7 +821,7 @@
     root.querySelector('#stm-changed-intro').innerHTML = `Whether storms have changed is harder to say than it seems: before satellites, storms far from land were missed,
       and the methods to estimate their strength have improved since. The statements below are the assessment of the Intergovernmental Panel on Climate Change (IPCC),
       quoted word for word, with the confidence it gives. Next to each is what the track record since ${Y0} shows: the points are single seasons, the red line their smoothed course. With each comes the trend per decade, and whether it stands out from the variation between seasons.
-      The IPCC names no periods to compare; its statements on the strongest storms and on rapid intensification speak of change over four decades. These trends are our own reading of ${fmt(years.length)} seasons, not an assessment.`;
+      The IPCC names no periods to compare; its statements on the strongest storms and on rapid intensification speak of change over four decades. These trends are my own reading of ${fmt(years.length)} seasons, not an assessment.`;
     const observed = findings.filter((f) => f.kind === 'observed').sort((a, b) => a.sort - b.sort);
     const minis = [];
     observed.forEach((f) => {
@@ -1102,7 +1102,7 @@
               <td class="stm-wbar"><i style="width:${(100 * d.damage_usd_bn / maxD).toFixed(1)}%"></i><span>${fmt(d.damage_usd_bn, 1)}</span></td>
               <td class="stm-wbar"><i style="width:${(100 * (d === j ? jLow : d.damage_pct_gdp) / maxS).toFixed(1)}%"></i><span>${share(d)}</span></td></tr>`).join('')}</tbody></table></div>
           <p class="stm-note">Damage as in the table above${extra.length ? `, and for ${extra.map((d) => `${esc(d.name)} from the <a href="${esc(d.source_url)}">${esc(d.source.split(',').slice(0, 2).join(','))}</a>`).join(', ')}` : ''};
-            both damage and GDP in dollars of the year of the storm. The share is our division, not a published figure.
+            both damage and GDP in dollars of the year of the storm. The share is my division, not a published figure.
             ${esc(j.name)}: ${pct(j.damage_pct_gdp)}% with the $${fmt(j.damage_usd_bn, 1)} bn of the storm report, ${pct(jLow)}% with the $${fmt(me.value, 1)} bn of Swiss Re (bar). The storm report itself says: “${esc(jr.quote)}” (${cite(jr)}), which does not fit its own dollar figure.${multi.length ? ` ${multi.map((d) => `${esc(d.name)}'s figure covers ${esc(d.economy)}`).join('; ')}, territories of the United States.` : ''}
             The storms were chosen because they were severe; they are not a sample. GDP: <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.CD">World Bank</a>.</p>
           <details class="stm-table"><summary>The sentences behind the figures</summary><div class="stm-table__scroll"><table>
@@ -1487,7 +1487,7 @@
           neighbouring seasons resembling each other, nor for changes in how storms were observed; it says nothing about causes.</li>
         <li><strong>The assessments.</strong> Quoted from the Sixth Assessment Report of the IPCC, Working Group I (2021):
           ${[...new Map(findings.map((f) => [f.source, f])).values()].map((f) => `<a href="${esc(f.source_url)}">${esc(f.source)}</a>`).join('; ')}.
-          The charts beside them are our counts, not the studies the IPCC assessed.</li>
+          The charts beside them are my counts, not the studies the IPCC assessed.</li>
         <li><strong>Coastlines.</strong> Natural Earth, public domain.</li>
         <li><strong>Who loses what.</strong> The shares of deaths and losses by country are those of the World Meteorological Organization's atlas for 1970–2019, which rests on the EM-DAT disaster database; they are quoted, not recomputed.
           The share of an economy's output is a storm's damage divided by the gross domestic product of the economy it covers in the year of the storm, both in current US dollars (World Bank, CC BY 4.0).
