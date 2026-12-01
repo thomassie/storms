@@ -7,7 +7,7 @@ To be published to `thomassie/storms` (GitHub Pages) by `.github/scripts/publish
 |---|---|
 | `index.html` | Standalone page |
 | `embed-example.html` | The page inside a stand-in host page with hostile styles and a fixed header (test only, noindex) |
-| `stm.js`, `stm.css` | The page: lead, what a tropical cyclone is, the record (world map of tracks), year by year, wind and pressure, what has changed, what makes a storm a disaster (drawing, storm table, who loses what), climate change in single storms, with more warming, six storms, sources and method |
+| `stm.js`, `stm.css` | The page: lead, what a tropical cyclone is, the record (world map of tracks), year by year, wind and pressure, what has changed, what makes a storm a disaster (drawing, storm table, who loses what), climate change in single storms, with more warming, six storms, method and sources |
 | `scrolly.js`, `theme.css`, `block3d.js`, `locator.js`, `world-50m.json` | Shared code, copied from `site/_shared/` by `tools/sync_shared.py` (`block3d.js` and `locator.js` are not used by this page) |
 | `tracks/tracks.json` | Six-hourly positions and strength of every storm since 1980 (IBTrACS; `pipeline/stm/tracks.py`). An asset, not a database export: too large |
 | `img/<case>_satellite.jpg`, `img/<case>_impact.jpg` | Two pictures per storm case, cropped to one format (`pipeline/stm/images.py`); credit and licence in `data/case_images.json` |

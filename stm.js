@@ -111,7 +111,7 @@
       </header>`;
     root.innerHTML = `${header}
       <nav class="stm-nav" id="stm-nav" aria-label="On this page">
-        <a href="#stm-what">What a cyclone is</a><a href="#stm-record">The record</a><a href="#stm-years">Year by year</a><a href="#stm-strength">Wind and pressure</a><a href="#stm-records">Records</a><a href="#stm-changed">What has changed</a><a href="#stm-disaster">What makes a disaster</a><a href="#stm-damage">Damage and deaths</a><a href="#stm-attribution">Climate change in single storms</a><a href="#stm-future">With more warming</a><a href="#stm-cases">Six storms</a><a href="#stm-method">Sources and method</a>
+        <a href="#stm-what">What a cyclone is</a><a href="#stm-record">The record</a><a href="#stm-years">Year by year</a><a href="#stm-strength">Wind and pressure</a><a href="#stm-records">Records</a><a href="#stm-changed">What has changed</a><a href="#stm-disaster">What makes a disaster</a><a href="#stm-damage">Damage and deaths</a><a href="#stm-attribution">Climate change in single storms</a><a href="#stm-future">With more warming</a><a href="#stm-cases">Six storms</a><a href="#stm-method">Method and sources</a>
       </nav>
       <section class="stm-lead" aria-label="Key figures">
         <div class="stm-hero">
@@ -280,7 +280,7 @@
       <section class="stm-method" id="stm-method" aria-labelledby="stm-method-h">
         <a class="stm-top" href="#stm-nav">↑ Top</a>
         <div class="block">
-          <div class="block__rail"><h2 id="stm-method-h">Sources and method</h2></div>
+          <div class="block__rail"><h2 id="stm-method-h">Method and sources</h2></div>
           <div class="block__body stm-method__body"></div>
         </div>
       </section>`;
@@ -834,7 +834,7 @@
         bodyHtml = `<p class="stm-finding__head">${esc(M.what)}. <strong>Trend: ${signed(M.tr.perDecade, M.fd)} per decade${M.tr.clear ? '' : ', not distinguishable from chance'}.</strong></p>
           <div class="stm-key" aria-hidden="true"><span><i class="stm-dotkey"></i>One season</span><span><i data-k="smooth"></i>Smoothed course</span></div>
           <div class="stm-chart stm-mini"><div class="stm-tip" hidden></div></div>
-          <p class="stm-note">The red line is a local regression (loess) over the nearest ${fmt(SMOOTH * 100)}% of the seasons. Trend and test: see <a href="#stm-method">Sources and method</a>.</p>
+          <p class="stm-note">The red line is a local regression (loess) over the nearest ${fmt(SMOOTH * 100)}% of the seasons. Trend and test: see <a href="#stm-method">Method and sources</a>.</p>
           <details class="stm-table"><summary>The numbers as a table</summary><div class="stm-table__scroll"><table>
             <thead><tr><th scope="col">Season</th><th scope="col">${esc(M.what)}</th></tr></thead>
             <tbody>${M.rows.map((r) => `<tr><td>${r.y}</td><td>${M.f(M.v(r))}</td></tr>`).join('')}</tbody></table></div></details>`;
@@ -1465,7 +1465,7 @@
       worldP.then((g) => { land = g.land; draws.forEach(drawCase); }).catch(() => {});
     }
 
-    // ---------- sources and method ----------
+    // ---------- method and sources ----------
     const updated = meta[0] && meta[0].generated_at ? d3.utcFormat('%-d %B %Y')(new Date(meta[0].generated_at)) : '';
     const lastFix = d3.utcFormat('%-d %B %Y')(new Date(DS.last_fix));
     root.querySelector('.stm-method__body').innerHTML = `${updated ? `<p class="stm-updated">Data updated ${updated}.</p>` : ''}
