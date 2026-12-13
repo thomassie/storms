@@ -35,7 +35,9 @@
 .stm .stm-nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; padding-block: 0.75rem; margin-bottom: 0.5rem;
   border-bottom: 1px solid var(--rule); font-family: var(--font-support); font-size: 0.875rem; }
 .stm .stm-nav a { color: var(--ink); }
-.stm :is(section, h2)[id], .stm #stm-nav { scroll-margin-top: calc(var(--sticky-top) + 0.75rem); }
+.stm h2[id], .stm #stm-nav { scroll-margin-top: 0.75rem; }   /* 0.75rem only: the host's html has scroll-padding-top for its header, and scroll-margin adds to it (design guide 2.4) */
+/* a link to a chapter lands on its heading, as on the other pages of the series: the rule and the space above it scroll out of view */
+.stm section[id] { scroll-margin-top: calc(0.75rem - var(--block-pad) - 1px); }
 .stm section { position: relative; }
 .stm .stm-top { position: absolute; top: 0.6rem; right: 0; z-index: 2; font-family: var(--font-support); font-size: 0.8125rem;
   color: var(--muted); text-decoration: none; padding: 0.2rem 0; }

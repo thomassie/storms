@@ -16,6 +16,29 @@
   const base = root.dataset.base || '';
   root.classList.add('stm');
   root.style.setProperty('--sticky-top', (parseFloat(root.dataset.stickyTop || '0') || 0) + 'px');
+
+  // A link within the page must land on its target at the first click, also when charts and maps above the target are
+  // drawn only while the page scrolls past them and push it down: once scrolling has stopped, the position is corrected.
+  root.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]'), t = a && document.getElementById(a.getAttribute('href').slice(1));
+    if (!t || !root.contains(t)) return;
+    let last = null, still = 0, tries = 0, ticks = 0, stop = false;
+    const quit = () => { stop = true; };
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, quit, { once: true, passive: true }));
+    const check = () => {
+      if (stop || ++ticks > 600) return;
+      const top = t.getBoundingClientRect().top;
+      still = top === last ? still + 1 : 0; last = top;
+      if (still >= 8) {
+        const want = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(t).scrollMarginTop) || 0);
+        const atEnd = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+        if (Math.abs(top - want) <= 2 || (top > want && atEnd) || ++tries > 4) return;
+        t.scrollIntoView({ behavior: 'instant', block: 'start' }); still = 0;
+      }
+      requestAnimationFrame(check);
+    };
+    requestAnimationFrame(check);
+  });
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const fmt = (v, d = 0) => (v == null || !Number.isFinite(v) ? '–' : d3.format(`,.${d}f`)(v));
   const pct = (v, d = 0) => fmt(v * 100, d) + '%';
